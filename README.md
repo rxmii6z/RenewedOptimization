@@ -50,14 +50,26 @@ the time. This mod makes it lighter, but cannot remove all of its cost.
 
 The original game with only Renewed120, in Los Santos, on a laptop without a graphics card of its own.
 
+With high graphics (Visual FX Quality at Very High, antialiasing 2x):
+
 | | Average fps | 1% low | 0.1% low |
 |---|---|---|---|
 | Before | 76 | 19 | 12 |
 | With this mod | 100 | 33 | 21 |
 | **With this mod and DXVK** | **109** | **41** | **28** |
 
-*Core i5-13420H, Intel UHD Graphics, 1080p, antialiasing 2x, Visual FX Quality at Very High, no frame rate limit, version
-1.1.0. Six drives for each line.*
+With low graphics (Visual FX Quality at Low, no antialiasing, Draw Distance at about half):
+
+| | Average fps | 1% low | 0.1% low |
+|---|---|---|---|
+| Before | 196 | 108 | 49 |
+| With this mod | 210 | 109 | 54 |
+| **With this mod and DXVK** | **217** | **110** | **52** |
+
+The gain is smaller here: with low graphics, the game no longer draws most of what this mod makes lighter. The slowest frames
+stay about the same.
+
+*Core i5-13420H, Intel UHD Graphics, 1080p, no frame rate limit, version 1.1.0. Six drives for each line.*
 
 ## Install
 
