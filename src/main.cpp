@@ -3,6 +3,8 @@
 #include <d3d9.h>
 #include <emmintrin.h>
 #include <algorithm>
+#include <array>
+#include <cmath>
 #include <cstdarg>
 #include <cstdint>
 #include <cstdio>
@@ -14,7 +16,7 @@
 namespace {
 
 constexpr wchar_t ModName[] = L"RenewedOptimization";
-constexpr char ModVersion[] = "1.0.0";
+constexpr char ModVersion[] = "1.1.0";
 
 HMODULE g_self = nullptr;
 std::wstring g_base;   // full path of the .asi without its extension: the ini and the log sit next to it, wherever that is
@@ -93,6 +95,7 @@ uintptr_t* FindImport(HMODULE mod, const char* dll, const char* function) {
 #include "files.inl"
 #include "shadow.inl"
 #include "d3d.inl"
+#include "filter.inl"
 #include "models.inl"
 #include "textures.inl"
 #include "names.inl"
@@ -111,7 +114,9 @@ void FirstTick() {
     if (g_cullAreas || split) InstallRadar();
     if (g_fewerFiles) InstallFiles();
     if (g_fastShadows) InstallShadows();
+    if (g_skipShadowColors || g_visibleReady) InstallShadowColors();
     if (g_skipSame) InstallD3D(*reinterpret_cast<IDirect3DDevice9**>(ADDR_Device));
+    if (g_onePassColours) InstallFilter();
     if (g_indexModels) InstallModels();
     if (g_fastNames) InstallNames();
     Log("first tick");
@@ -152,6 +157,9 @@ void Init() {
     g_cullAreas = IniInt(L"SkipFarGangAreas", 1) != 0;
     g_fewerFiles = IniInt(L"FewerFileReads", 1) != 0;
     g_fastShadows = IniInt(L"FastCarShadows", 1) != 0;
+    g_visibleShadows = IniInt(L"CountVisibleShadows", 1) != 0;
+    g_skipShadowColors = IniInt(L"SkipShadowColors", 1) != 0;
+    g_onePassColours = IniInt(L"OnePassColours", 1) != 0;
     g_skipSame = IniInt(L"SkipSameShaderValues", 1) != 0;
     g_indexModels = IniInt(L"IndexModels", 1) != 0;
     g_splitTextures = IniInt(L"SplitTextureFiles", 1) != 0;

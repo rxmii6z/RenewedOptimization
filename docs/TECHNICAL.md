@@ -11,6 +11,9 @@ Each part can be turned off in [RenewedOptimization.ini](../RenewedOptimization.
 | `SkipSameShaderValues` | does not send to Direct3D the values that it already has |
 | `SkipFarGangAreas` | does not draw the gang areas that are far outside the radar |
 | `FastCarShadows` | same detailed shadows of vehicles, made with less work |
+| `SkipShadowColors` | same detailed shadows, without writing colours that do not change |
+| `CountVisibleShadows` | same detailed shadows, without drawing their part under the ground (needs `FastCarShadows`) |
+| `OnePassColours` | same colours of the time of day, drawn over the screen once instead of twice |
 | `FewerFileReads` | the game and SanViveLuaHud no longer look at the same files on every frame |
 | `IndexModels` | finds the models of a new area at once: fewer short freezes on large maps |
 | `SplitTextureFiles` | makes the textures of large files over several frames: no more long freeze when they arrive |
@@ -27,6 +30,17 @@ Everything was found by measuring the game first, with and without mods.
   than three times the range of the radar are skipped. The map of the pause menu is not touched.
 - **Shadows of vehicles.** The outline of a detailed shadow is a list of edges, and the game searches that list from the start
   for each edge. The mod compares 8 edges at a time (SSE2) and gives the same list in the same order. The triangles are also copied faster.
+- **Colours of these shadows.** The game marks the detailed shadows in two passes that blend the colour of each pixel without
+  changing it. The mod turns colour writes off during these passes, so the graphics card no longer does it. For Visual FX
+  Quality at Medium or higher.
+- **Hidden part of these shadows.** Each shadow is a volume that goes 5 m or more through the ground, and the game counts its
+  hidden part, which covers many pixels. The visible part gives the same count when the volume is closed and the camera is
+  outside, so the mod counts that one instead. It checks both for each shadow, closes the small holes that some models have,
+  and draws the shadow like the game if it is not sure. Shadows that are off the screen are not drawn.
+- **Colours of the time of day.** The game adds a copy of the screen to the picture twice, each time with another colour. The
+  mod adds the total in one pass, with a small shader. The result must be rounded like the graphics card does it, and cards do
+  not all round the same way. So the mod draws a small test card once at the start, as the game does and with three shaders. It
+  uses the shader that gives exactly the same pixels, and leaves the game alone if there is none. The log says which one it is.
 - **Files.** Without a frame limiter, the game opens the file of the current music track at every turn of its main loop.
   SanViveLuaHud reads the date of `hud.lua` on every frame. The answers are now kept for a fraction of a second.
 - **Models.** When the collisions of an area are loaded, the game reads its whole list of models once for each name. The mod

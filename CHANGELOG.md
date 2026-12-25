@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- **Detailed shadows of vehicles and objects**: much less work for the graphics card, same picture (`SkipShadowColors`,
+  `CountVisibleShadows`).
+- **Colours of the time of day**: one pass over the screen instead of two, same picture (`OnePassColours`).
+
 ## 1.0.0
 
 First public release.

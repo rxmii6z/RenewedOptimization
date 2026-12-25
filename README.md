@@ -44,7 +44,20 @@ A very big mod pack, much heavier than the original game. It already includes Re
 Project Eagle could run much faster still: its HUD mod (SanViveLuaHud) is drawn again on every frame and takes a big part of
 the time. This mod makes it lighter, but cannot remove all of its cost.
 
-*Ryzen 7 5800X, RTX 4060, 1080p, no frame rate limit. Your numbers will be different.*
+*Ryzen 7 5800X, RTX 4060, 1080p, no frame rate limit, version 1.0.0. Your numbers will be different.*
+
+### Laptop with integrated graphics
+
+The original game with only Renewed120, in Los Santos, on a laptop without a graphics card of its own.
+
+| | Average fps | 1% low | 0.1% low |
+|---|---|---|---|
+| Before | 76 | 19 | 12 |
+| With this mod | 100 | 33 | 21 |
+| **With this mod and DXVK** | **109** | **41** | **28** |
+
+*Core i5-13420H, Intel UHD Graphics, 1080p, antialiasing 2x, Visual FX Quality at Very High, no frame rate limit, version
+1.1.0. Six drives for each line.*
 
 ## Install
 
