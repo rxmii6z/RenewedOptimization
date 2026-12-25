@@ -16,17 +16,35 @@ but it works without them too.
 
 ## Results
 
+The same drive each time, before and after. "1% low" and "0.1% low" are the slowest frames: the higher they are, the smoother
+the game feels.
+
+### Original game
+
+GTA San Andreas with only Renewed120, in Los Santos.
+
 | | Average fps | 1% low | 0.1% low |
 |---|---|---|---|
-| Original game + Renewed120 | 686 | 382 | 292 |
-| **with this mod and DXVK** | **997** | **546** | **447** |
-| Project Eagle (very big mod pack) | 138 | 79 | 37 |
-| **with this mod and DXVK** | **205** | **118** | **92** |
+| Before | 686 | 382 | 292 |
+| With this mod | 837 | 470 | 309 |
+| **With this mod and DXVK** | **997** | **546** | **447** |
 
-The "low" numbers are the slowest frames: the higher they are, the smoother the game feels.
+Without Renewed120, the gain is small.
 
-*Ryzen 7 5800X, RTX 4060, 1080p, no frame rate limit. Your numbers will be different. Without Renewed120, the gain on the
-original game is small.*
+### Project Eagle
+
+A very big mod pack, much heavier than the original game. It already includes Renewed120.
+
+| | Average fps | 1% low | 0.1% low |
+|---|---|---|---|
+| Before | 138 | 79 | 37 |
+| With this mod | 198 | 113 | 83 |
+| **With this mod and DXVK** | **205** | **118** | **92** |
+
+Project Eagle could run much faster still: its HUD mod (SanViveLuaHud) is drawn again on every frame and takes a big part of
+the time. This mod makes it lighter, but cannot remove all of its cost.
+
+*Ryzen 7 5800X, RTX 4060, 1080p, no frame rate limit. Your numbers will be different.*
 
 ## Install
 
