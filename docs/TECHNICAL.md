@@ -4,7 +4,7 @@
 
 ## Settings
 
-Each part can be turned off in [RenewedOptimisation.ini](../RenewedOptimisation.ini): `1` = on (default), `0` = off.
+Each part can be turned off in [RenewedOptimization.ini](../RenewedOptimization.ini): `1` = on (default), `0` = off.
 
 | Setting | What it does |
 |---|---|
@@ -13,7 +13,7 @@ Each part can be turned off in [RenewedOptimisation.ini](../RenewedOptimisation.
 | `FastCarShadows` | same detailed shadows of vehicles, made with less work |
 | `FewerFileReads` | the game and SanViveLuaHud no longer look at the same files on every frame |
 | `IndexModels` | finds the models of a new area at once: fewer short freezes on large maps |
-| `SplitTextureFiles` | makes the textures of very large files over several frames: no more long freeze when they arrive |
+| `SplitTextureFiles` | makes the textures of large files over several frames: no more long freeze when they arrive |
 | `FastNameKeys` | the keys that the game makes from the names of models and animations, made faster |
 
 ## How it works
@@ -30,10 +30,12 @@ Everything was found by measuring the game first, with and without mods.
 - **Files.** Without a frame limiter, the game opens the file of the current music track at every turn of its main loop.
   SanViveLuaHud reads the date of `hud.lua` on every frame. The answers are now kept for a fraction of a second.
 - **Models.** When the collisions of an area are loaded, the game reads its whole list of models once for each name. The mod
-  uses a sorted index. If a name is not in it, the game's own search still runs.
-- **Large texture files.** The game makes all the textures of a file in one frame. In big mod packs a single file can hold
-  hundreds of them (38 MB in our test: a freeze of 39 ms). The mod makes them for about 1 ms at a time while the game believes
-  that the file is still being read. When something needs the file at once, it is finished at once, as before.
+  uses a sorted index. The same index answers when a model is looked for by its name, which some mod packs do for many
+  names when the player enters another region. If a name is not in it, the game's own search still runs.
+- **Large texture files.** The game makes all the textures that arrive together in one frame. In big mod packs that can be
+  tens of megabytes. From 1.5 MB, the mod makes them for about 1 ms at a time while the game believes that they are still
+  being read. A vehicle, a character or a weapon that is needed at once is never delayed. If the game must wait for something
+  else, unfinished scenery is put back in the queue instead of being finished in one long frame.
 - **Names.** The game looks for models and animations by a key made from their name. The mod makes the same key without a slow
   function of the C library.
 
@@ -49,4 +51,4 @@ cmake -S . -B build -A Win32
 cmake --build build --config Release
 ```
 
-The mod is `build/Release/RenewedOptimisation.asi`.
+The mod is `build/Release/RenewedOptimization.asi`.

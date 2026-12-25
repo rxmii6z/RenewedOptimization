@@ -1,4 +1,4 @@
-// RenewedOptimisation: less work for the main thread of GTA San Andreas 1.0 US.
+// RenewedOptimization: less work for the main thread of GTA San Andreas 1.0 US.
 #include <windows.h>
 #include <d3d9.h>
 #include <emmintrin.h>
@@ -13,8 +13,8 @@
 
 namespace {
 
-constexpr wchar_t ModName[] = L"RenewedOptimisation";
-constexpr char ModVersion[] = "0.1.0";
+constexpr wchar_t ModName[] = L"RenewedOptimization";
+constexpr char ModVersion[] = "1.0.0";
 
 HMODULE g_self = nullptr;
 std::wstring g_base;   // full path of the .asi without its extension: the ini and the log sit next to it, wherever that is
