@@ -1,0 +1,9 @@
+build/
+*.asi
+*.log
+*.zip
+.vs/
+
+# Private notes, and files that belong to other mods
+CLAUDE.md
+extras/
